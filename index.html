@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="az">
+    <link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#e9a9bd">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f8e5eb">
+    <meta name="description" content="Wordly — söz tapma oyunu">
+    <title>Wordly | Söz Oyunu</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="auth.js"></script>
+</head>
+
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", async () => {
+      try {
+        const registration = await navigator.serviceWorker.register(
+          "/service-worker.js"
+        );
+
+        console.log("Wordly PWA aktivdir:", registration.scope);
+      } catch (error) {
+        console.error("PWA qeydiyyatı alınmadı:", error);
+      }
+    });
+  }
+</script>
+
+<body>
+    <div class="app">
+
+        <header class="header">
+            <a href="#" class="logo">
+                <span class="logo-icon">W</span>
+                <span>wordly<span class="logo-dot">.</span></span>
+            </a>
+
+            <select id="language" aria-label="Oyun dili">
+                <option value="az">🇦🇿 Azərbaycan</option>
+                <option value="en">🇬🇧 English</option>
+            </select>
+        </header>
+
+        <main>
+            <section class="hero">
+                <span class="eyebrow">A LITTLE GAME, A LOT OF FUN</span>
+                <p>
+                    Gizli sözü hərf-hərf tapmağa çalış.
+                    Altı səhv şansın var!
+                </p>
+            </section>
+
+            <section class="game-card">
+
+                <div class="game-info">
+                    <div>
+                        <span id="category-label">Kateqoriya</span>
+                        <strong id="category">Heyvanlar</strong>
+                    </div>
+
+                    <div>
+                        <span id="difficulty-label">Çətinlik</span>
+                        <strong id="difficulty">Asan</strong>
+                    </div>
+
+                    <div>
+                        <span id="attempts-label">Qalan şans</span>
+                        <strong><span id="attempts">6</span> / 6</strong>
+                    </div>
+                </div>
+
+                <div class="game-content">
+
+                    <div class="hangman-container">
+                        <svg class="hangman" viewBox="0 0 220 210">
+                            <path class="gallows"
+                                d="M35 190 H185 M65 190 V20 H145 V42"/>
+
+                            <circle class="person part" data-part="1"
+                                cx="145" cy="59" r="17"/>
+
+                            <path class="person part" data-part="2"
+                                d="M145 76 V120"/>
+
+                            <path class="person part" data-part="3"
+                                d="M145 88 L117 108"/>
+
+                            <path class="person part" data-part="4"
+                                d="M145 88 L173 108"/>
+
+                            <path class="person part" data-part="5"
+                                d="M145 120 L119 155"/>
+
+                            <path class="person part" data-part="6"
+                                d="M145 120 L171 155"/>
+                        </svg>
+
+                        <p id="hangman-caption">
+                            Diqqətli ol, 6 şansın var!
+                        </p>
+                    </div>
+
+                    <div class="puzzle-container">
+
+                        <div class="hint-box">
+                            <span class="hint-icon">✦</span>
+
+                            <div class="hint-content">
+                                <strong id="hint-title">İPUCU</strong>
+                                <p id="hint">
+                                    İpucunu görmək üçün düyməyə bas.
+                                </p>
+                            </div>
+
+                            <button id="hint-button" type="button">?</button>
+                        </div>
+
+                        <div class="word-container">
+                            <span class="section-title" id="word-label">
+                                GİZLİ SÖZ
+                            </span>
+
+                            <div id="word" class="word"></div>
+                        </div>
+
+                        <div class="keyboard-container">
+                            <span class="section-title" id="keyboard-label">
+                                HƏRF SEÇ
+                            </span>
+
+                            <div id="keyboard" class="keyboard"></div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div id="message" class="message" role="status"
+                    aria-live="polite"></div>
+
+                <div class="game-actions">
+                    <button id="new-game" class="primary-button"
+                        type="button">
+                        ↻ <span id="new-game-text">Yeni oyun</span>
+                    </button>
+
+                    <button id="reveal-button" class="secondary-button"
+                        type="button">
+                        <span id="give-up-text">Təslim ol</span>
+                    </button>
+                </div>
+
+            </section>
+        </main>
+
+        <footer class="footer">
+            <span>Made with ♥ for curious minds</span>
+            <span>WORDLY © 2026</span>
+        </footer>
+
+    </div>
+</body>
+</html>
